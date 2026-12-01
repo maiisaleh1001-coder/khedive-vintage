@@ -1,0 +1,805 @@
+<!doctype html><html lang="en"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>KHEDIVE</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..500&family=EB+Garamond:ital,wght@0,400..600;1,400..500&display=swap">
+<style>
+/* Layout: a Khedivial apartment in bands — emerald salon, ivory reading rooms — with gold double-rule frames around every picture. */
+:root {
+  --emerald: #1F3A2E;
+  --emerald-deep: #15281F;
+  --gold: #B08D57;
+  --gold-soft: rgba(176, 141, 87, 0.45);
+  --ivory: #F3ECDD;
+  --ivory-shade: #E9DFCB;
+  --ink: #221E17;
+  --ink-soft: #5B5244;
+  --font-display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --font-body: "EB Garamond", "Garamond", Georgia, serif;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 10;
+  background: var(--emerald-deep);
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.wrap {
+  max-width: 1240px; margin: 0 auto;
+  padding-left: var(--gutter-l); padding-right: var(--gutter-r);
+}
+.band-emerald { background: var(--emerald); color: var(--ivory); }
+.band-deep { background: var(--emerald-deep); color: var(--ivory); }
+.band-shade { background: var(--ivory-shade); }
+
+.label {
+  font-family: var(--font-body);
+  font-size: 13px; font-weight: 500;
+  letter-spacing: 0.22em; text-transform: uppercase;
+}
+.label-gold { color: var(--gold); }
+
+/* Ornament: eight-point star between gold rules */
+.ornament { display: flex; align-items: center; gap: 14px; color: var(--gold); }
+.ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background: var(--gold-soft); }
+.ornament svg { width: 14px; height: 14px; flex: none; }
+.ornament.short { max-width: 220px; }
+.ornament.center { margin-inline: auto; }
+
+/* Gold double-rule frame */
+.frame {
+  position: relative; padding: 9px;
+  border: 1px solid var(--gold);
+}
+.frame::before {
+  content: ""; position: absolute; inset: 4px;
+  border: 1px solid var(--gold-soft); pointer-events: none; z-index: 1;
+}
+.frame .pic { overflow: hidden; position: relative; }
+.frame .pic img {
+  width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 1.8s cubic-bezier(.2,.7,.2,1);
+}
+.frame.in .pic img { transform: scale(1); }
+
+/* Header */
+.site-head {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--emerald-deep); color: var(--ivory);
+  border-bottom: 1px solid rgba(176, 141, 87, 0.3);
+}
+.site-head .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; padding-block: 14px;
+}
+.mark { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.32em; text-decoration: none; }
+.nav { display: flex; gap: 28px; }
+.nav a { text-decoration: none; color: var(--ivory); opacity: .78; transition: opacity .2s, color .2s; }
+.nav a:hover { opacity: 1; color: var(--gold); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font-family: var(--font-body); font-size: 14px; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none;
+  padding: 14px 24px; border: 1px solid var(--gold); cursor: pointer;
+  transition: background .25s, color .25s;
+}
+.btn-gold { background: var(--gold); color: var(--emerald-deep); }
+.btn-gold:hover { background: var(--ivory); border-color: var(--ivory); }
+.btn-line { background: transparent; color: var(--ivory); }
+.btn-line:hover { background: var(--gold); color: var(--emerald-deep); }
+.btn-ink { background: var(--emerald); color: var(--ivory); border-color: var(--emerald); }
+.btn-ink:hover { background: var(--gold); border-color: var(--gold); color: var(--emerald-deep); }
+.site-head .btn { padding: 10px 18px; font-size: 12px; }
+
+/* Hero */
+.hero { padding-block: 56px 72px; }
+.hero-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.wordmark {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(64px, 15.5vw, 212px); line-height: .9;
+  letter-spacing: 0.06em; text-align: center;
+  margin-block: 28px 32px; margin-right: -0.06em;
+  font-variation-settings: "opsz" 96;
+}
+.hero-figure .pic { aspect-ratio: 16 / 8; max-width: 100%; }
+.hero-figure .pic img { transform: scale(1.12); animation: drift 14s cubic-bezier(.2,.6,.3,1) forwards; }
+@keyframes drift { to { transform: scale(1); } }
+.hero-foot {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) auto; gap: 32px 48px;
+  align-items: end; margin-top: 36px;
+}
+.hero-lead { font-size: clamp(21px, 2.1vw, 26px); line-height: 1.45; max-width: 34em; }
+.hero-lead em { color: var(--gold); }
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.departments { border-top: 1px solid rgba(176,141,87,.3); }
+.departments ul {
+  list-style: none; margin: 0; padding-block: 20px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 36px;
+}
+.departments li { display: flex; align-items: center; }
+.departments li + li::before { content: ""; width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); margin-right: 36px; }
+
+/* Section heads */
+.section { padding-block: 104px; }
+.section-head { display: grid; gap: 18px; max-width: 720px; margin-bottom: 56px; }
+.section-head.center { margin-inline: auto; text-align: center; justify-items: center; }
+.section-head h2 { font-size: clamp(36px, 5vw, 60px); line-height: 1.05; }
+.section-head h2 em { font-style: italic; color: var(--gold); }
+.section-head p { color: var(--ink-soft); font-size: 20px; max-width: 36em; }
+.band-emerald .section-head p, .band-deep .section-head p { color: rgba(243,236,221,.78); }
+
+/* Collection: a hanging wall, one tall piece and four beside it */
+.wall {
+  display: grid; gap: 40px 32px;
+  grid-template-columns: 1.15fr 1fr 1fr;
+}
+.lot { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.lot .pic { aspect-ratio: 4 / 5; }
+.lot-feature { grid-row: span 2; }
+.lot-feature .frame { flex: 1; display: flex; flex-direction: column; }
+.lot-feature .pic { flex: 1; aspect-ratio: auto; min-height: 420px; }
+.placard { display: grid; gap: 6px; padding-left: 2px; }
+.placard .no { color: var(--gold); font-size: 13px; letter-spacing: .22em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.placard h3 { font-size: 24px; line-height: 1.2; }
+.placard .meta { font-style: italic; color: var(--ink-soft); font-size: 17px; }
+.placard dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 6px 0 0; font-size: 16px; }
+.placard dt { color: var(--ink-soft); letter-spacing: .14em; text-transform: uppercase; font-size: 12px; padding-top: 3px; }
+.placard dd { margin: 0; }
+
+/* The House */
+.house { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; align-items: center; }
+.house .pic { aspect-ratio: 3 / 4; }
+.house-text { display: grid; gap: 22px; max-width: 34em; }
+.house-text h2 { font-size: clamp(36px, 4.6vw, 56px); line-height: 1.06; }
+.house-text p { font-size: 20px; }
+.pull {
+  font-family: var(--font-display); font-style: italic; font-size: 26px; line-height: 1.35;
+  border-left: 1px solid var(--gold); padding-left: 22px; color: var(--emerald);
+}
+
+/* Provenance */
+.prov { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: start; }
+.prov .pic { aspect-ratio: 4 / 3; }
+.promises { display: grid; gap: 30px; margin-top: 8px; }
+.promise { display: grid; grid-template-columns: 26px 1fr; gap: 16px; }
+.promise svg { width: 16px; height: 16px; margin-top: 8px; color: var(--gold); }
+.promise h3 { font-size: 24px; margin-bottom: 4px; }
+.promise p { color: rgba(243,236,221,.8); font-size: 18px; }
+.scale { margin-top: 56px; border-top: 1px solid rgba(176,141,87,.35); padding-top: 28px; }
+.scale-title { margin-bottom: 18px; }
+.scale ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.scale li { padding: 16px 18px 4px; border-left: 1px solid rgba(176,141,87,.35); display: grid; gap: 4px; }
+.scale li:first-child { border-left: none; padding-left: 0; }
+.scale .grade { font-family: var(--font-display); font-size: 24px; color: var(--gold); }
+.scale .def { font-size: 16px; color: rgba(243,236,221,.78); }
+
+/* Sourcing + consign */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--gold); }
+.duo article { padding: 56px 52px; display: grid; gap: 18px; align-content: start; }
+.duo article + article { border-left: 1px solid var(--gold); }
+.duo h3 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.1; }
+.duo p { font-size: 19px; color: var(--ink-soft); max-width: 30em; }
+.duo .steps { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; gap: 8px; counter-reset: s; }
+.duo .steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; font-size: 18px; }
+.duo .steps li::before { content: counter(s, upper-roman) "."; font-family: var(--font-display); color: var(--gold); }
+.duo .btn { justify-self: start; }
+
+/* Visit */
+.visit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; }
+.visit-info { display: grid; gap: 26px; align-content: start; }
+.visit-info h2 { font-size: clamp(40px, 5vw, 64px); line-height: 1.02; }
+.visit-info p { font-size: 20px; color: rgba(243,236,221,.82); max-width: 28em; }
+.hours { display: grid; grid-template-columns: auto 1fr; gap: 8px 22px; font-size: 18px; }
+.hours dt { color: var(--gold); letter-spacing: .16em; text-transform: uppercase; font-size: 13px; padding-top: 4px; }
+.hours dd { margin: 0; }
+
+.form-card { border: 1px solid var(--gold); padding: 9px; }
+.form-inner { border: 1px solid var(--gold-soft); padding: 40px; display: grid; gap: 22px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.field { display: grid; gap: 8px; min-width: 0; }
+.field.wide { grid-column: 1 / -1; }
+.field label { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.field input, .field select, .field textarea {
+  font: inherit; font-size: 18px; color: var(--ivory);
+  background: transparent; border: none; border-bottom: 1px solid rgba(243,236,221,.35);
+  padding: 8px 0; border-radius: 0; width: 100%;
+}
+.field select option { color: var(--ink); background: var(--ivory); }
+.field textarea { resize: vertical; min-height: 64px; }
+.field input::placeholder, .field textarea::placeholder { color: rgba(243,236,221,.4); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom-color: var(--gold); }
+.form-foot { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.note { font-size: 15px; font-style: italic; color: rgba(243,236,221,.6); }
+.confirm { border-top: 1px solid var(--gold-soft); padding-top: 18px; font-size: 18px; }
+.confirm strong { font-family: var(--font-display); font-weight: 400; font-size: 24px; display: block; color: var(--gold); margin-bottom: 4px; }
+
+/* Private list */
+.list-band { padding-block: 88px; text-align: center; }
+.list-band .wrap { display: grid; gap: 20px; justify-items: center; }
+.list-band h2 { font-size: clamp(36px, 5vw, 56px); }
+.list-band p { font-size: 20px; color: var(--ink-soft); max-width: 32em; }
+.list-form { display: flex; width: min(520px, 100%); border-bottom: 1px solid var(--emerald); margin-top: 8px; }
+.list-form input { flex: 1; min-width: 0; font: inherit; font-size: 19px; border: none; background: transparent; padding: 12px 4px; color: var(--ink); }
+.list-form input:focus { outline: none; }
+.list-form button { font: inherit; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; background: none; border: none; color: var(--emerald); cursor: pointer; padding: 0 6px; font-weight: 600; }
+.list-form button:hover { color: var(--gold); }
+.list-msg { font-style: italic; color: var(--emerald); min-height: 1.6em; }
+
+/* Footer */
+.site-foot { padding-block: 72px 40px; }
+.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+.foot-grid .mark { font-size: 30px; }
+.foot-grid h4 { margin: 0 0 12px; font-weight: 500; }
+.foot-grid p, .foot-grid li { font-size: 17px; color: rgba(243,236,221,.78); }
+.foot-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.foot-grid a { text-decoration: none; }
+.foot-grid a:hover { color: var(--gold); }
+.foot-base { margin-top: 56px; padding-top: 22px; border-top: 1px solid rgba(176,141,87,.3); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: rgba(243,236,221,.55); }
+
+/* Opening: two green shutters part to reveal the salon */
+.shutters { display: none; }
+:root.intro { --intro: 1.05s; }
+:root.intro .shutters {
+  display: flex; position: fixed; inset: 0; z-index: 100;
+  perspective: 1800px; cursor: pointer;
+}
+.leaf {
+  flex: 1; position: relative;
+  background:
+    repeating-linear-gradient(180deg, rgba(0,0,0,.30) 0 2px, rgba(255,255,255,.06) 2px 3px, transparent 3px 22px),
+    linear-gradient(90deg, var(--emerald-deep), var(--emerald) 55%, var(--emerald-deep));
+  border: 14px solid var(--emerald-deep);
+  box-shadow: inset 0 0 0 1px var(--gold-soft), inset 0 0 80px rgba(0,0,0,.45);
+  transition: transform 1.7s cubic-bezier(.65,.05,.25,1), opacity .6s ease 1.15s;
+  backface-visibility: hidden;
+}
+.leaf-l { transform-origin: left center; border-right-width: 6px; }
+.leaf-r { transform-origin: right center; border-left-width: 6px; }
+.leaf::after {
+  content: ""; position: absolute; top: 50%; width: 5px; height: 54px;
+  background: var(--gold); transform: translateY(-50%); border-radius: 3px;
+}
+.leaf-l::after { right: 16px; }
+.leaf-r::after { left: 16px; }
+.shutters-mark {
+  position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 14px;
+  color: var(--gold); pointer-events: none; transition: opacity .5s;
+}
+.shutters-mark svg { width: 20px; height: 20px; }
+.shutters-mark span { font-size: 12px; letter-spacing: .4em; text-transform: uppercase; padding-left: .4em; }
+.shutters.open .leaf-l { transform: rotateY(-108deg); opacity: 0; }
+.shutters.open .leaf-r { transform: rotateY(108deg); opacity: 0; }
+.shutters.open .shutters-mark { opacity: 0; }
+
+/* Opening: letters rise in, then the gold frame draws itself */
+.wordmark span {
+  display: inline-block;
+  animation: letter 1.2s cubic-bezier(.2,.7,.2,1) both;
+  animation-delay: calc(var(--intro, .1s) + var(--i) * 90ms);
+}
+@keyframes letter { from { opacity: 0; transform: translateY(.16em); filter: blur(8px); } }
+.hero-figure { border-color: transparent; }
+.hero-figure::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background:
+    linear-gradient(var(--gold), var(--gold)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 100% 0 / 1px 100% no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 100% 100% / 100% 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 0 100% / 1px 100% no-repeat;
+  animation: draw 1.8s cubic-bezier(.6,0,.2,1) both;
+  animation-delay: calc(var(--intro, .1s) + .35s);
+}
+@keyframes draw { from { background-size: 0 1px, 1px 0, 0 1px, 1px 0; } }
+.hero-figure::before { animation: fade 1.2s ease both; animation-delay: calc(var(--intro, .1s) + 1.4s); }
+@keyframes fade { from { opacity: 0; } }
+
+/* The House: the camera tilts up the facade as you scroll */
+.tilt .pic img {
+  height: 132%; transform: translate3d(0, var(--tilt, -24.2%), 0);
+  transition: none; will-change: transform;
+}
+
+/* The year, written in gold ink */
+.year { display: block; width: clamp(190px, 25vw, 320px); height: auto; overflow: visible; }
+.year text {
+  font-family: var(--font-display); font-style: italic; font-size: 118px;
+  fill: var(--gold); stroke: var(--gold); stroke-width: .8;
+}
+.year.armed text { fill: transparent; stroke-dasharray: 1200; stroke-dashoffset: 1200; }
+.year.armed.in text { animation: ink 2.8s cubic-bezier(.5,0,.2,1) forwards; }
+@keyframes ink {
+  70% { stroke-dashoffset: 0; fill: transparent; }
+  100% { stroke-dashoffset: 0; fill: var(--gold); }
+}
+
+/* Collection: a band of gallery light passes over each piece */
+.lot .frame { transition: box-shadow .5s ease; }
+.lot .pic::after {
+  content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255,236,200,.22) 40%, rgba(255,248,230,.42) 50%, rgba(255,236,200,.22) 60%, transparent);
+  transform: translateX(-160%) skewX(-12deg); pointer-events: none;
+}
+@keyframes gleam { to { transform: translateX(330%) skewX(-12deg); } }
+@media (hover: hover) {
+  .lot:hover .pic::after { animation: gleam 1.3s cubic-bezier(.3,.6,.3,1); }
+  .lot:hover .frame { box-shadow: 0 0 0 1px var(--gold), 0 22px 44px -22px rgba(176,141,87,.75); }
+}
+@media (hover: none) {
+  .lot .frame.in .pic::after { animation: gleam 1.5s .5s cubic-bezier(.3,.6,.3,1) 1; }
+}
+
+/* Gramophone */
+.head-actions { display: flex; align-items: center; gap: 22px; }
+.gramo {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: none; border: none; padding: 4px 0; cursor: pointer;
+  color: var(--ivory); font: inherit; font-size: 12px; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase;
+}
+.gramo svg { width: 30px; height: 30px; color: var(--gold); flex: none; }
+.gramo:hover .gramo-label { color: var(--gold); }
+.gramo.playing svg { animation: spin 1.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .nav { display: none; }
+  .wall { grid-template-columns: 1fr 1fr; }
+  .lot-feature { grid-row: auto; grid-column: 1 / -1; }
+  .lot-feature .pic { min-height: 0; aspect-ratio: 4 / 5; }
+  .house, .prov, .visit { grid-template-columns: 1fr; gap: 48px; }
+  .house .pic { aspect-ratio: 4 / 3; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  body { font-size: 18px; }
+  .section { padding-block: 72px; }
+  .hero { padding-block: 32px 48px; }
+  .hero-figure .pic { aspect-ratio: 4 / 3; }
+  .hero-foot { grid-template-columns: 1fr; }
+  .wall { grid-template-columns: 1fr; }
+  .lot-feature .pic { aspect-ratio: 4 / 5; }
+  .scale ol { grid-template-columns: 1fr 1fr; row-gap: 16px; }
+  .scale li:nth-child(3) { border-left: none; padding-left: 0; }
+  .duo { grid-template-columns: 1fr; }
+  .duo article { padding: 36px 24px; }
+  .duo article + article { border-left: none; border-top: 1px solid var(--gold); }
+  .form-inner { padding: 24px 20px; }
+  .fields { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr; }
+  .site-head .btn { display: none; }
+  .gramo-label { display: none; }
+  .departments li + li::before { display: none; }
+  .departments ul { gap: 6px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .frame .pic img, .hero-figure .pic img { transform: none !important; animation: none !important; transition: none !important; }
+  .tilt .pic img { height: 100%; }
+  .wordmark span, .hero-figure::after, .hero-figure::before, .lot .pic::after, .gramo.playing svg { animation: none !important; }
+}
+</style>
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seen = false;
+  try { seen = sessionStorage.getItem('khedive-opened') === '1'; } catch (e) {}
+  if (!reduce && !seen) document.documentElement.classList.add('intro');
+})();
+</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 20 20">
+    <rect x="4" y="4" width="12" height="12" fill="currentColor"/>
+    <rect x="4" y="4" width="12" height="12" fill="currentColor" transform="rotate(45 10 10)"/>
+  </symbol>
+</svg>
+
+<div class="shutters" id="shutters" aria-hidden="true">
+  <div class="leaf leaf-l"></div>
+  <div class="leaf leaf-r"></div>
+  <div class="shutters-mark"><svg><use href="#star"/></svg><span>Khedive</span></div>
+</div>
+
+<audio id="salon-audio" src="audio/salon.mp3" loop preload="none"></audio>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="#top">KHEDIVE</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#collection">Collection</a>
+      <a href="#house">The House</a>
+      <a href="#provenance">Provenance</a>
+      <a href="#consign">Consign</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="head-actions">
+      <button class="gramo" id="gramo" type="button" aria-pressed="false" aria-label="Play the salon record">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor"/>
+          <circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-opacity=".45"/>
+          <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-opacity=".45"/>
+          <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+          <path d="M12 1.5 A10.5 10.5 0 0 1 22.5 12" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        </svg>
+        <span class="gramo-label">Play the salon</span>
+      </button>
+      <a class="btn btn-line" href="#visit">Book a viewing</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="band-emerald">
+    <div class="wrap hero">
+      <div class="hero-top">
+        <span class="label label-gold">A private house of vintage</span>
+        <span class="label label-gold">Downtown Cairo · By appointment</span>
+      </div>
+      <h1 class="wordmark" aria-label="KHEDIVE"><span style="--i:0" aria-hidden="true">K</span><span style="--i:1" aria-hidden="true">H</span><span style="--i:2" aria-hidden="true">E</span><span style="--i:3" aria-hidden="true">D</span><span style="--i:4" aria-hidden="true">I</span><span style="--i:5" aria-hidden="true">V</span><span style="--i:6" aria-hidden="true">E</span></h1>
+      <figure class="frame hero-figure in" style="margin:0">
+        <div class="pic"><img src="img/hero.jpg" alt="A green-walled Khedivial salon with tall shuttered windows, a velvet armchair, a gilded mirror and framed pictures leaning against the walls."></div>
+      </figure>
+      <div class="hero-foot">
+        <p class="hero-lead">Fashion, furniture, timepieces and objects from the last century, chosen one at a time and shown <em>by appointment</em> in a Khedivial apartment off Talaat Harb.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="#visit">Book a private viewing</a>
+          <a class="btn btn-line" href="#list">Join the private list</a>
+        </div>
+      </div>
+    </div>
+    <div class="departments">
+      <div class="wrap">
+        <ul class="label label-gold">
+          <li>Fashion</li><li>Furniture</li><li>Timepieces</li><li>Objects</li><li>Cameras &amp; Records</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="collection">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label label-gold">This season's rooms</span>
+        <h2>The current <em>collection</em></h2>
+        <p>Five pieces on show this month. Each one can be seen in person, handled with care, and comes with its papers.</p>
+      </div>
+
+      <div class="wall">
+        <article class="lot lot-feature">
+          <div class="frame" data-reveal><div class="pic"><img src="img/coat.jpg" alt="Ivory silk evening coat with dense gold embroidery on an antique dress form, in front of green velvet." loading="lazy"></div></div>
+          <div class="placard">
+            <span class="no">No. 014</span>
+            <h3>Embroidered silk evening coat</h3>
+            <span class="meta">Cairo, c. 1955 · Ivory duchess satin, gold bullion work</span>
+            <dl><dt>From</dt><dd>A Zamalek family trousseau</dd><dt>Condition</dt><dd>Excellent</dd></dl>
+          </div>
+        </article>
+        <article class="lot">
+          <div class="frame" data-reveal><div class="pic"><img src="img/chair.jpg" alt="Art Deco walnut armchair with worn cognac leather." loading="lazy"></div></div>
+          <div class="placard">
+            <span class="no">No. 027</span>
+            <h3>Art Deco club armchair</h3>
+            <span class="meta">Alexandria, c. 1935 · Walnut, original leather</span>
+            <dl><dt>From</dt><dd>A Garden City apartment</dd><dt>Condition</dt><dd>Very good</dd></dl>
+          </div>
+        </article>
+        <article class="lot">
+          <div class="frame" data-reveal><div class="pic"><img src="img/watch.jpg" alt="Gold wristwatch with cream dial resting in a velvet-lined wooden box." loading="lazy"></div></div>
+          <div class="placard">
+            <span class="no">No. 031</span>
+            <h3>Gold dress watch</h3>
+            <span class="meta">Switzerland, c. 1962 · 18k case, cream dial</span>
+            <dl><dt>From</dt><dd>One owner, Heliopolis</dd><dt>Condition</dt><dd>Excellent, serviced</dd></dl>
+          </div>
+        </article>
+        <article class="lot">
+          <div class="frame" data-reveal><div class="pic"><img src="img/perfume.jpg" alt="Cut crystal perfume bottles with gilded stoppers on a silver tray." loading="lazy"></div></div>
+          <div class="placard">
+            <span class="no">No. 038</span>
+            <h3>Cut-crystal perfume set</h3>
+            <span class="meta">Bohemia, c. 1925 · Four bottles, silver tray</span>
+            <dl><dt>From</dt><dd>A Downtown family estate</dd><dt>Condition</dt><dd>Very good</dd></dl>
+          </div>
+        </article>
+        <article class="lot">
+          <div class="frame" data-reveal><div class="pic"><img src="img/camera.jpg" alt="Black twin-lens reflex camera beside old records in worn paper sleeves." loading="lazy"></div></div>
+          <div class="placard">
+            <span class="no">No. 042</span>
+            <h3>Twin-lens camera &amp; 78s</h3>
+            <span class="meta">Germany, c. 1955 · With Cairo pressings, c. 1950</span>
+            <dl><dt>From</dt><dd>A studio photographer in Ataba</dd><dt>Condition</dt><dd>Working order</dd></dl>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-shade" id="house">
+    <div class="wrap house">
+      <div class="frame tilt" id="facade"><div class="pic"><img src="img/facade.jpg" alt="Facade of a Belle Époque building in Downtown Cairo with carved balconies and green shutters at golden hour." loading="lazy"></div></div>
+      <div class="house-text">
+        <span class="label label-gold">The House</span>
+        <svg class="year" id="year" viewBox="0 0 330 120" role="img" aria-label="1869"><text x="4" y="100">1869</text></svg>
+        <h2>Paris on the Nile, kept for collectors</h2>
+        <p>In 1869 Khedive Ismail laid out a new Cairo of boulevards, balconies and tall shuttered windows. KHEDIVE lives in one of those buildings. We keep the rooms as they were and fill them with things that came from homes like them.</p>
+        <p class="pull">Every visit is private and unhurried. You sit, take tea, and the pieces come to you.</p>
+        <div class="ornament short"><svg aria-hidden="true"><use href="#star"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-emerald" id="provenance">
+    <div class="wrap">
+      <div class="prov">
+        <div>
+          <div class="section-head" style="margin-bottom:36px">
+            <span class="label label-gold">Provenance</span>
+            <h2>Every piece arrives with its <em>papers</em></h2>
+          </div>
+          <div class="promises">
+            <div class="promise"><svg aria-hidden="true"><use href="#star"/></svg><div><h3>Traced</h3><p>Where it came from and who kept it, as far back as letters, receipts and family memory allow.</p></div></div>
+            <div class="promise"><svg aria-hidden="true"><use href="#star"/></svg><div><h3>Examined in hand</h3><p>Hallmarks, movements, labels and joinery are checked before a piece is ever shown.</p></div></div>
+            <div class="promise"><svg aria-hidden="true"><use href="#star"/></svg><div><h3>Graded honestly</h3><p>Each flaw is photographed and named in the condition report, so nothing surprises you later.</p></div></div>
+          </div>
+        </div>
+        <div class="frame" data-reveal><div class="pic"><img src="img/provenance.jpg" alt="Gloved hands examining a gold pocket watch through a loupe beside an old ledger and a red wax seal." loading="lazy"></div></div>
+      </div>
+      <div class="scale">
+        <p class="label label-gold scale-title">The KHEDIVE condition scale</p>
+        <ol>
+          <li><span class="grade">Mint</span><span class="def">As made. Unused, with original parts.</span></li>
+          <li><span class="grade">Excellent</span><span class="def">Light signs of age, nothing more.</span></li>
+          <li><span class="grade">Very good</span><span class="def">Visible, honest wear. Fully sound.</span></li>
+          <li><span class="grade">Good</span><span class="def">Wear and old repairs, each noted in full.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="consign">
+    <div class="wrap">
+      <div class="section-head center">
+        <div class="ornament short center" style="width:220px"><svg aria-hidden="true"><use href="#star"/></svg></div>
+        <h2>For collectors, <em>both ways</em></h2>
+        <p>We find what you are missing, and we look after what you are ready to pass on.</p>
+      </div>
+      <div class="duo">
+        <article>
+          <span class="label label-gold">Private sourcing</span>
+          <h3>Looking for one particular piece?</h3>
+          <p>Tell us the maker, the decade, or just the feeling of it. We search private homes, estates and trusted dealers across Egypt and come back with what we find.</p>
+          <a class="btn btn-ink" href="#visit">Start a search</a>
+        </article>
+        <article>
+          <span class="label label-gold">Consign with us</span>
+          <h3>Entrusting us with yours</h3>
+          <ol class="steps">
+            <li>We visit you and see the piece in its home.</li>
+            <li>We document it and write its condition report.</li>
+            <li>We agree a value together before anything is shown.</li>
+          </ol>
+          <a class="btn btn-ink" href="#visit">Arrange a visit</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-deep" id="visit">
+    <div class="wrap visit">
+      <div class="visit-info">
+        <span class="label label-gold">By appointment</span>
+        <h2>Book a private viewing</h2>
+        <p>Viewings last about an hour, in the apartment off Talaat Harb. Tell us what draws you and we will have it ready in the salon when you arrive.</p>
+        <dl class="hours">
+          <dt>Where</dt><dd>Downtown Cairo, off Talaat Harb</dd>
+          <dt>When</dt><dd>Tuesday to Saturday, 12 to 8 pm</dd>
+          <dt>Length</dt><dd>About one hour, one party at a time</dd>
+        </dl>
+      </div>
+      <div class="form-card">
+        <form class="form-inner" id="viewing-form" novalidate>
+          <div class="fields">
+            <div class="field"><label for="v-name">Your name</label><input id="v-name" name="name" autocomplete="name" placeholder="Nour El-Sherif" required></div>
+            <div class="field"><label for="v-phone">WhatsApp number</label><input id="v-phone" name="phone" type="tel" autocomplete="tel" placeholder="+20 10 0000 0000" required></div>
+            <div class="field"><label for="v-interest">What interests you</label>
+              <select id="v-interest" name="interest">
+                <option>Fashion</option><option>Furniture</option><option>Timepieces</option><option>Objects</option><option>Cameras &amp; records</option><option>Private sourcing</option><option>Consigning a piece</option><option selected>A little of everything</option>
+              </select>
+            </div>
+            <div class="field"><label for="v-day">Preferred day</label>
+              <select id="v-day" name="day">
+                <option>Tuesday</option><option>Wednesday</option><option selected>Thursday</option><option>Friday</option><option>Saturday</option>
+              </select>
+            </div>
+            <div class="field wide"><label for="v-note">Anything we should prepare</label><textarea id="v-note" name="note" placeholder="I collect 1960s dress watches and would like to see No. 031."></textarea></div>
+          </div>
+          <div class="form-foot">
+            <span class="note">We reply on WhatsApp within a day.</span>
+            <button class="btn btn-gold" type="submit">Request a viewing</button>
+          </div>
+          <div class="confirm" id="viewing-confirm" hidden></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="list-band band-shade" id="list">
+    <div class="wrap">
+      <div class="ornament short center" style="width:220px"><svg aria-hidden="true"><use href="#star"/></svg></div>
+      <h2>The private list</h2>
+      <p>New arrivals reach the list a week before anyone else sees them. One letter a month, never more.</p>
+      <form class="list-form" id="list-form" novalidate>
+        <label for="l-email" class="label" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
+        <input id="l-email" type="email" autocomplete="email" placeholder="Your email address">
+        <button type="submit">Join</button>
+      </form>
+      <p class="list-msg" id="list-msg" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot band-deep">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div style="display:grid;gap:12px;align-content:start">
+        <a class="mark" href="#top">KHEDIVE</a>
+        <p>A private house of vintage and collectibles in Downtown Cairo.</p>
+      </div>
+      <div><h4 class="label label-gold">Visit</h4><p>Off Talaat Harb, Downtown Cairo<br>Tue to Sat, 12 to 8 pm<br>By appointment only</p></div>
+      <div><h4 class="label label-gold">The house</h4><ul><li><a href="#collection">Collection</a></li><li><a href="#provenance">Provenance</a></li><li><a href="#consign">Sourcing &amp; consigning</a></li></ul></div>
+      <div><h4 class="label label-gold">Follow</h4><ul><li>Instagram</li><li>WhatsApp</li><li><a href="#list">The private list</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 KHEDIVE</span>
+      <span>Concept preview. Pieces, provenance and photographs are illustrative.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var frames = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    frames.forEach(function (f) { io.observe(f); });
+  } else {
+    frames.forEach(function (f) { f.classList.add('in'); });
+  }
+
+  // Opening shutters
+  var root = document.documentElement;
+  var shutters = document.getElementById('shutters');
+  if (root.classList.contains('intro')) {
+    var opened = false;
+    var openShutters = function () {
+      if (opened) return;
+      opened = true;
+      shutters.classList.add('open');
+      try { sessionStorage.setItem('khedive-opened', '1'); } catch (e) {}
+      setTimeout(function () { shutters.hidden = true; }, 1900);
+    };
+    shutters.addEventListener('click', openShutters);
+    setTimeout(openShutters, 450);
+  }
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // The House: tilt up the facade with scroll
+  var facade = document.getElementById('facade');
+  if (!reduceMotion) {
+    var ticking = false;
+    var tilt = function () {
+      ticking = false;
+      var r = facade.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      var p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      facade.style.setProperty('--tilt', (-24.2 * (1 - p)).toFixed(2) + '%');
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(tilt); }
+    }, { passive: true });
+    window.addEventListener('resize', tilt);
+    tilt();
+  }
+
+  // The year, written in ink when it comes into view
+  var year = document.getElementById('year');
+  if (!reduceMotion && 'IntersectionObserver' in window && year.getBoundingClientRect().top > (window.innerHeight || 800)) {
+    year.classList.add('armed');
+    var yio = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { year.classList.add('in'); yio.disconnect(); }
+    }, { rootMargin: '0px 0px -15% 0px' });
+    yio.observe(year);
+  }
+
+  // Gramophone
+  var audio = document.getElementById('salon-audio');
+  var gramo = document.getElementById('gramo');
+  var gramoLabel = gramo.querySelector('.gramo-label');
+  var fadeId = 0;
+  var setPlaying = function (on) {
+    gramo.classList.toggle('playing', on);
+    gramo.setAttribute('aria-pressed', on ? 'true' : 'false');
+    gramo.setAttribute('aria-label', on ? 'Pause the salon record' : 'Play the salon record');
+    gramoLabel.textContent = on ? 'Pause the record' : 'Play the salon';
+  };
+  var fadeTo = function (target, done) {
+    cancelAnimationFrame(fadeId);
+    var from = audio.volume, t0 = performance.now();
+    var step = function (t) {
+      var k = Math.min(1, (t - t0) / 1400);
+      audio.volume = from + (target - from) * k;
+      if (k < 1) fadeId = requestAnimationFrame(step); else if (done) done();
+    };
+    fadeId = requestAnimationFrame(step);
+  };
+  gramo.addEventListener('click', function () {
+    if (audio.paused) {
+      audio.volume = 0;
+      var playing = audio.play();
+      setPlaying(true);
+      if (playing && playing.catch) playing.catch(function () { setPlaying(false); });
+      fadeTo(0.6);
+    } else {
+      setPlaying(false);
+      fadeTo(0, function () { audio.pause(); });
+    }
+  });
+
+  var vForm = document.getElementById('viewing-form');
+  var vConfirm = document.getElementById('viewing-confirm');
+  vForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var name = document.getElementById('v-name').value.trim();
+    var phone = document.getElementById('v-phone').value.trim();
+    vConfirm.hidden = false;
+    if (!name || !phone) {
+      vConfirm.innerHTML = '<strong>Almost there</strong>Add your name and WhatsApp number so the house can confirm your visit.';
+      return;
+    }
+    var day = document.getElementById('v-day').value;
+    vConfirm.innerHTML = '';
+    var s = document.createElement('strong');
+    s.textContent = 'Thank you, ' + name.split(' ')[0] + '.';
+    vConfirm.appendChild(s);
+    vConfirm.appendChild(document.createTextNode('Your ' + day + ' viewing would be confirmed on WhatsApp. This is a concept preview, so no request was sent.'));
+  });
+
+  var lForm = document.getElementById('list-form');
+  var lMsg = document.getElementById('list-msg');
+  lForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var email = document.getElementById('l-email').value.trim();
+    lMsg.textContent = /.+@.+\..+/.test(email)
+      ? 'You would be on the list. This is a concept preview, so nothing was saved.'
+      : 'Enter an email address to join the list.';
+  });
+})();
+</script>
+
+</body></html>
